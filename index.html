@@ -681,7 +681,131 @@
     .lp-calm-badge { padding: 14px 16px; border-radius: 14px; gap: 8px; }
     .lp-calm-badge-text { font-size: 14px; }
   }
+
+  /* UNIVERSAL VERTICAL SCROLL OVERRIDE (PC / MACBOOK / MOBILE KAKAOTALK) */
+  html, body {
+    height: auto !important;
+    min-height: 100% !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+  .deck-app {
+    height: auto !important;
+    min-height: 100vh !important;
+    padding: 32px 20px 104px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+  }
+  .nav-arrow {
+    display: none !important;
+  }
+  .stage-wrap {
+    width: 100% !important;
+    max-width: 760px !important;
+    height: auto !important;
+    max-height: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 28px !important;
+  }
+  .slide-panel {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    border-radius: 24px !important;
+    overflow: hidden !important;
+    background: #FFFFFF !important;
+    box-shadow: var(--shadow-card) !important;
+    transform: translateY(18px);
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    animation: none !important;
+  }
+  .slide-panel.in-view {
+    transform: translateY(0) !important;
+  }
+  .slide-img {
+    width: 100% !important;
+    height: auto !important;
+    display: block !important;
+    animation: none !important;
+  }
+  /* Slide 5 Live 2x2 GIF Card Responsive on ALL screens */
+  .live-slide {
+    overflow: visible !important;
+  }
+  .live-scale-root {
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    transform: none !important;
+  }
+  .live-page {
+    width: 100% !important;
+    height: auto !important;
+    padding: 40px 34px 36px !important;
+    gap: 24px !important;
+  }
+  .lp-eyebrow { font-size: 16px !important; }
+  .lp-live-pill { font-size: 13px !important; padding: 6px 12px !important; }
+  .lp-headline { font-size: 36px !important; line-height: 1.26 !important; }
+  .lp-subline { font-size: 18px !important; }
+  .lp-compare-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 16px !important;
+  }
+  .lp-col-panel {
+    border-radius: 22px !important;
+    padding: 18px 16px !important;
+    gap: 14px !important;
+  }
+  .lp-col-pill { font-size: 13px !important; padding: 5px 12px !important; }
+  .lp-col-hint { font-size: 13px !important; }
+  a.lp-vid-card {
+    padding: 12px !important;
+    border-radius: 16px !important;
+    gap: 12px !important;
+  }
+  .lp-thumb-wrap {
+    width: 96px !important;
+    height: 168px !important;
+    border-radius: 12px !important;
+  }
+  .lp-vid-meta {
+    height: auto !important;
+    min-height: 160px !important;
+  }
+  .lp-views-badge { font-size: 18px !important; padding: 4px 10px !important; }
+  .lp-vid-title { font-size: 17px !important; }
+  .lp-vid-note { font-size: 13px !important; }
+  .lp-link-chip { font-size: 12px !important; padding: 6px 10px !important; }
+  .lp-calm-badge { padding: 16px 20px !important; border-radius: 16px !important; }
+  .lp-calm-badge-text { font-size: 16px !important; }
+
+  @media (max-width: 768px) {
+    .deck-app { padding: 14px 12px 44px !important; }
+    .stage-wrap { gap: 16px !important; max-width: 520px !important; }
+    .slide-panel { border-radius: 18px !important; }
+    .live-page { padding: 24px 16px 22px !important; gap: 16px !important; }
+    .lp-headline { font-size: 25px !important; }
+    .lp-subline { font-size: 14px !important; }
+    .lp-compare-grid { grid-template-columns: 1fr !important; gap: 14px !important; }
+    .lp-thumb-wrap { width: 86px !important; height: 152px !important; }
+    .lp-vid-meta { min-height: 144px !important; }
+  }
 </style>
+
 </head>
 <body>
 <div class="mobile-top-bar">
@@ -926,25 +1050,33 @@
     liveScaleRoot.style.transform = 'scale(' + scale + ')';
   }
 
+  /* UNIVERSAL_SCROLL_PATCH */
   function goTo(index) {
     const nextIdx = Math.max(0, Math.min(total - 1, index));
     current = nextIdx;
-    panels.forEach(function (panel, i) {
-      panel.classList.toggle('active', i === current);
-    });
-    dotButtons.forEach(function (btn, i) {
-      btn.classList.toggle('active', i === current);
-    });
+    dotButtons.forEach(function (btn, i) { btn.classList.toggle('active', i === current); });
     slideCounter.textContent = (current + 1) + ' / ' + total;
     slideLabel.textContent = SLIDES_META[current].label;
-    btnPrevSide.disabled = current === 0;
-    btnNextSide.disabled = current === total - 1;
     btnPrevBar.disabled = current === 0;
     btnNextBar.disabled = current === total - 1;
-    if (window.location.hash !== '#slide-' + (current + 1)) {
-      try { history.replaceState(null, '', '#slide-' + (current + 1)); } catch (e) {}
-    }
-    scaleLiveSlide();
+    panels[current].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  if ('IntersectionObserver' in window) {
+    const syncObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          const idx = parseInt(entry.target.getAttribute('data-index') || '0', 10);
+          current = idx;
+          dotButtons.forEach(function (btn, i) { btn.classList.toggle('active', i === current); });
+          slideCounter.textContent = (current + 1) + ' / ' + total;
+          slideLabel.textContent = SLIDES_META[current].label;
+          btnPrevBar.disabled = current === 0;
+          btnNextBar.disabled = current === total - 1;
+        }
+      });
+    }, { threshold: 0.45 });
+    panels.forEach(function (p) { syncObs.observe(p); });
   }
 
   function nextSlide() { if (current < total - 1) goTo(current + 1); }
@@ -993,10 +1125,10 @@
   document.addEventListener('keydown', function (ev) {
     if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
     const key = ev.key;
-    if (key === 'ArrowRight' || key === 'ArrowDown' || key === 'PageDown' || key === ' ') {
+    if (key === 'ArrowRight') {
       ev.preventDefault();
       nextSlide();
-    } else if (key === 'ArrowLeft' || key === 'ArrowUp' || key === 'PageUp') {
+    } else if (key === 'ArrowLeft') {
       ev.preventDefault();
       prevSlide();
     } else if (key === 'Home') {
