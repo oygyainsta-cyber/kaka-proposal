@@ -4,141 +4,276 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex, nofollow" />
-<title>미국식 슬랭 밈 릴스 3편 (Mode B · @wreckitbar × 리사 크론)</title>
+<title>신작 영어 밈 3편 · 숏폼 시연</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: #F4F5F8;
-    color: #191F28;
-    font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Pretendard', 'Malgun Gothic', sans-serif;
-    padding: 34px 18px 64px;
-    -webkit-font-smoothing: antialiased;
-  }
-  .wrap { max-width: 1180px; margin: 0 auto; }
-  .header { text-align: center; margin-bottom: 30px; }
-  .eyebrow {
-    display: inline-block;
-    background: #F3ECFA;
-    color: #4A1D6E;
-    font-size: 13px;
-    font-weight: 800;
-    padding: 6px 14px;
-    border-radius: 999px;
-    margin-bottom: 12px;
-  }
-  h1 {
-    font-size: clamp(24px, 3.2vw, 36px);
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.28;
-    margin-bottom: 8px;
-  }
-  h1 span { color: #4A1D6E; }
-  .sub { font-size: 14.5px; color: #4E5968; line-height: 1.5; }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-    gap: 24px;
-  }
-  .card {
+  html, body {
     background: #FFFFFF;
-    border-radius: 26px;
-    padding: 20px;
-    box-shadow: 0 14px 40px rgba(25, 31, 40, 0.07);
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+    color: #111111;
+    font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
   }
-  .badge-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .pill {
+  body, p, div, a {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 48px 24px 88px;
+  }
+
+  /* TOP NAV SWITCHER */
+  .nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 44px;
+  }
+  .brand {
+    font-size: 16px;
+    font-weight: 800;
+    color: #4A1D6E;
+    text-decoration: none;
+  }
+  .tab-group {
+    display: inline-flex;
+    background: #F5F5F5;
+    border-radius: 999px;
+    padding: 5px;
+    gap: 4px;
+  }
+  .tab {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    color: #484848;
+    padding: 9px 18px;
+    border-radius: 999px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .tab.active {
     background: #4A1D6E;
     color: #FFFFFF;
-    font-size: 12px;
-    font-weight: 800;
-    padding: 5px 12px;
-    border-radius: 999px;
   }
-  .meta { font-size: 12px; font-weight: 700; color: #8B95A1; }
+  .tab:not(.active):hover {
+    color: #111111;
+  }
+
+  /* HERO */
+  .hero {
+    margin-bottom: 44px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .eyebrow {
+    font-size: 15px;
+    font-weight: 800;
+    color: #4A1D6E;
+  }
+  h1 {
+    font-size: clamp(30px, 4.4vw, 46px);
+    font-weight: 800;
+    line-height: 1.24;
+    letter-spacing: -0.035em;
+    color: #111111;
+  }
+  h1 .accent { color: #4A1D6E; }
+  .subline {
+    font-size: 17px;
+    font-weight: 500;
+    color: #767676;
+  }
+
+  /* FLAT IKEA NEUTRAL GRID — ZERO SHADOW, ZERO CLUTTER */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; }
+  }
+  .card {
+    background: #F5F5F5;
+    border-radius: 30px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .card.accent-card {
+    background: #F3ECFA;
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .shape-icon { flex-shrink: 0; display: block; }
+  .card-title {
+    font-size: 19px;
+    font-weight: 800;
+    color: #111111;
+    letter-spacing: -0.025em;
+  }
+  .dur-chip {
+    background: #FFFFFF;
+    color: #484848;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .card.accent-card .dur-chip {
+    color: #4A1D6E;
+  }
+
   .phone-frame {
     width: 100%;
     aspect-ratio: 9 / 16;
-    border-radius: 20px;
+    border-radius: 22px;
     overflow: hidden;
-    background: #111418;
+    background: #111111;
   }
-  video { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .title { font-size: 17px; font-weight: 800; line-height: 1.35; word-break: keep-all; }
-  .beats {
-    background: #F5F7FA;
-    border-radius: 14px;
-    padding: 12px 14px;
-    font-size: 12.5px;
-    color: #333D4B;
-    line-height: 1.65;
+  video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
-  .beats b { color: #4A1D6E; }
+
+  .card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 2px;
+  }
+  .one-liner {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #484848;
+    line-height: 1.45;
+  }
+  .dl-btn {
+    flex-shrink: 0;
+    text-decoration: none;
+    background: #FFFFFF;
+    color: #4A1D6E;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 8px 14px;
+    border-radius: 999px;
+  }
+  .dl-btn:hover {
+    background: #4A1D6E;
+    color: #FFFFFF;
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="header">
-    <div class="eyebrow">Mode B · @wreckitbar 0–3초 괴랄 오프닝 · 리사 크론 5-슬롯 · 영어 슬랭 VO · 150% 타격 폴리</div>
-    <h1>미국식 슬랭 밈 릴스 <span>완성본 3편</span></h1>
-    <div class="sub">1.55x~2.60x 고속 리듬 · 2× 레티나 자막 · 2fps 전 프레임 손/얼굴 무결점 검수 · 무정지 타격감</div>
-  </div>
 
-  <div class="grid">
-    <div class="card">
-      <div class="badge-row">
-        <span class="pill">01 · BRO BE FOR REAL</span>
-        <span class="meta">6.9s · 8앵글 · 영어 VO + 얼음 폴리</span>
+  <nav class="nav-bar">
+    <a class="brand" href="index.html">숏폼 시연 모음</a>
+    <div class="tab-group">
+      <a class="tab" href="reels-v2.html">대표 릴스 4편</a>
+      <a class="tab active" href="slang-reels.html">신작 영어 밈 3편</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">신작 영어 밈 3편</div>
+    <h1>해외 유행 영어 밈에<br/><span class="accent">과장 표정과 빠른 속도감</span></h1>
+    <div class="subline">소리 켜고 누르면 바로 재생</div>
+  </header>
+
+  <section class="grid">
+    <!-- 01 -->
+    <article class="card">
+      <div class="card-head">
+        <div class="title-wrap">
+          <svg class="shape-icon" width="26" height="26" viewBox="0 0 26 26" fill="none">
+            <circle cx="13" cy="13" r="12" fill="#4A1D6E"/>
+            <text x="13" y="17.5" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF" font-family="Pretendard, sans-serif">1</text>
+          </svg>
+          <div class="card-title">영하 10도 아이스 커피</div>
+        </div>
+        <div class="dur-chip">6.9초</div>
       </div>
       <div class="phone-frame">
-        <video controls playsinline preload="metadata" poster="slang-reels/slang_01_cover.jpg?v=1">
-          <source src="slang-reels/slang_01_final.mp4?v=1" type="video/mp4" />
+        <video controls playsinline preload="metadata" poster="slang-reels/slang_01_cover.jpg?v=2">
+          <source src="slang-reels/slang_01_final.mp4?v=2" type="video/mp4" />
         </video>
       </div>
-      <div class="title">MINUS 10 DEGREES OUTSIDE / NO CAP, STILL ICED COFFEE</div>
-      <div class="beats">
-        <b>슬랭:</b> NO CAP · BUILT DIFFERENT · BRO BE FOR REAL · I'M COOKED<br/>
-        <b>전개:</b> 얼음 조각상 폭발 오프닝 → 0.00초 무반응 리셋 → 영하 10도 아아 허세 → 한 모금에 뇌동결 사시·통째 얼음화 → 깨고 따뜻한 차로 도망!
+      <div class="card-bottom">
+        <div class="one-liner">한 모금 마시다 통째 얼음화</div>
+        <a class="dl-btn" href="slang-reels/slang_01_final.mp4?v=2" download="01_BRO_BE_FOR_REAL.mp4">저장</a>
       </div>
-    </div>
+    </article>
 
-    <div class="card">
-      <div class="badge-row">
-        <span class="pill">02 · BET! SAY LESS</span>
-        <span class="meta">9.2s · 9앵글 · 영어 VO + 150% 타격</span>
+    <!-- 02 -->
+    <article class="card accent-card">
+      <div class="card-head">
+        <div class="title-wrap">
+          <svg class="shape-icon" width="26" height="26" viewBox="0 0 26 26" fill="none">
+            <rect x="1" y="1" width="24" height="24" rx="7" fill="#111111"/>
+            <text x="13" y="17.5" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF" font-family="Pretendard, sans-serif">2</text>
+          </svg>
+          <div class="card-title">월급 2초 만에 순삭</div>
+        </div>
+        <div class="dur-chip">9.2초</div>
       </div>
       <div class="phone-frame">
-        <video controls playsinline preload="metadata" poster="slang-reels/slang_02_cover.jpg?v=1">
-          <source src="slang-reels/slang_02_final.mp4?v=1" type="video/mp4" />
+        <video controls playsinline preload="metadata" poster="slang-reels/slang_02_cover.jpg?v=2">
+          <source src="slang-reels/slang_02_final.mp4?v=2" type="video/mp4" />
         </video>
       </div>
-      <div class="title">PAYDAY HIT FOR 2 SECONDS / SAY LESS TO $4.12 LEFT</div>
-      <div class="beats">
-        <b>슬랭:</b> BET · SAY LESS · WE UP · AIN'T NO WAY · I'M DEAD · COOKED<br/>
-        <b>전개:</b> 거대 월세 청구서 폭탄 오프닝 → 월급날 선글라스 허세·쌍권총 → 2초 만에 자동이체 폭격·잔고 $4.12 150% 사시 경악 → 컵라면 1000야드 멍때림!
+      <div class="card-bottom">
+        <div class="one-liner">월세 폭격 맞고 컵라면 직행</div>
+        <a class="dl-btn" href="slang-reels/slang_02_final.mp4?v=2" download="02_BET_SAY_LESS.mp4">저장</a>
       </div>
-    </div>
+    </article>
 
-    <div class="card">
-      <div class="badge-row">
-        <span class="pill">03 · LET HIM COOK</span>
-        <span class="meta">7.4s · 8앵글 · 영어 VO + 먹방·증기 ASMR</span>
+    <!-- 03 -->
+    <article class="card">
+      <div class="card-head">
+        <div class="title-wrap">
+          <svg class="shape-icon" width="28" height="26" viewBox="0 0 28 26" fill="none">
+            <path d="M 11.8 2.8 Q 14 0 16.2 2.8 L 26 21.8 Q 27.6 25 24 25 L 4 25 Q 0.4 25 2 21.8 Z" fill="#6B2FA0"/>
+            <text x="14" y="21" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF" font-family="Pretendard, sans-serif">3</text>
+          </svg>
+          <div class="card-title">매운 라면 귀 증기</div>
+        </div>
+        <div class="dur-chip">7.4초</div>
       </div>
       <div class="phone-frame">
-        <video controls playsinline preload="metadata" poster="slang-reels/slang_03_cover.jpg?v=1">
-          <source src="slang-reels/slang_03_final.mp4?v=1" type="video/mp4" />
+        <video controls playsinline preload="metadata" poster="slang-reels/slang_03_cover.jpg?v=2">
+          <source src="slang-reels/slang_03_final.mp4?v=2" type="video/mp4" />
         </video>
       </div>
-      <div class="title">SAID SPICY RAMEN IS MILD / ONE BITE LATER: COOKED</div>
-      <div class="beats">
-        <b>슬랭:</b> LET ME COOK · NO CAP · MILD TO ME · BRO I'M COOKED · MY BAD<br/>
-        <b>전개:</b> 양 귀 증기 폭발 오프닝 → 솔트배 매운소스 허세·한 젓가락 따봉 → 1초 뒤 귀에서 기관차 증기 폭발·150% 사시 → 우유 원샷 후 완전 항복!
+      <div class="card-bottom">
+        <div class="one-liner">안 맵다더니 우유 원샷 항복</div>
+        <a class="dl-btn" href="slang-reels/slang_03_final.mp4?v=2" download="03_LET_HIM_COOK.mp4">저장</a>
       </div>
-    </div>
-  </div>
+    </article>
+  </section>
+
 </div>
 </body>
 </html>
